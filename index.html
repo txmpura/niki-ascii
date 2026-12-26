@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>NIKI — ASCII Archive</title>
+  <meta name="description" content="Explore five NIKI albums in moving ASCII. Drag through the characters, listen on Spotify and save a frame. A fan project by tempura.">
+  <link rel="canonical" href="https://txmpura.github.io/niki-ascii/">
+  <meta property="og:url" content="https://txmpura.github.io/niki-ascii/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NIKI — ASCII Archive">
+  <meta property="og:description" content="Explore five interactive ASCII covers and listen to NIKI’s Top 10 on Spotify. A fan project by tempura.">
+  <meta property="og:image" content="https://txmpura.github.io/niki-ascii/assets/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NIKI ASCII Archive beside a portrait of NIKI in pink water and flowers, drawn in ASCII.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NIKI — ASCII Archive">
+  <meta name="twitter:description" content="Explore five moving ASCII covers and listen to NIKI’s Top 10 on Spotify. By tempura.">
+  <meta name="twitter:image" content="https://txmpura.github.io/niki-ascii/assets/preview.png">
+  <meta name="twitter:image:alt" content="The cover of Zephyr rendered in colored ASCII characters.">
+  <link rel="icon" href="assets/flower.svg">
+  <link rel="preload" href="assets/ibmplexmono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/covers/zephyr.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="art.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="entering">
+  <button id="intro" aria-label="by tempura — tap to enter">
+    <canvas aria-hidden="true"></canvas>
+    <span>tap to enter</span>
+  </button>
+  <header>
+    <h1 class="brand"><img width="42" height="44" src="assets/flower.svg" alt="">
+      <strong>NIKI</strong><span>ASCII Archive</span>
+    </h1>
+    <button id="back" hidden>
+      <svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Gallery
+    </button>
+    <div class="tools">
+      <button id="jump" aria-controls="top-ten">Top 10</button>
+      <div id="album-actions" hidden>
+        <button id="share" aria-label="Share album — copy link" title="Copy album link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
+        </button>
+        <button id="save" aria-label="Save as image" title="Save as image">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        </button>
+        <span id="feedback" role="status"></span>
+      </div>
+      <button id="motion" role="switch" aria-label="Motion" aria-checked="true">Motion<span></span></button>
+      <button id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6m0 6h-6v6m-6 0v-6H3"/></svg>
+      </button>
+    </div>
+  </header>
+  <main aria-label="Album gallery">
+    <div class="stage">
+      <div class="print">
+        <canvas aria-label="Zephyr in ASCII. NIKI with her eyes closed among white flowers in pink water." role="img"></canvas>
+        <span class="mark"></span><span class="mark"></span><span class="mark"></span><span class="mark"></span>
+        <button class="cover" aria-label="Open Zephyr and load Vintage"></button>
+        <p class="art-status" role="status">Rendering artwork…</p>
+      </div>
+      <button class="caption" aria-label="Open album Zephyr, Vintage">
+        <span>
+          <span class="title">Zephyr</span>
+          <span class="track">
+            <svg viewBox="0 0 22 20"><path d="M1 9v2m4-6v10M9 1v18m4-13v8m4-11v14m4-9v4"/></svg>
+            <span class="song">Vintage</span> <span class="year">2018</span>
+          </span>
+        </span>
+        <span class="expand"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+      </button>
+    </div>
+    <section class="listen" hidden aria-label="Listen to Vintage">
+      <h1 class="title">Zephyr</h1>
+      <p class="credit"><span class="artist">NIKI</span> <span class="year">2018</span></p>
+      <section class="ranking" aria-labelledby="ranking-label">
+        <h2 id="ranking-label">Top 3 <span>Spotify plays</span></h2>
+        <ol class="songs" id="songs"></ol>
+        <p>Checked <time datetime="2026-12-26">26 Dec 2026</time></p>
+      </section>
+      <div id="album-player">
+        <div id="playback">
+          <div id="player"><p role="status">Loading Vintage…</p><div id="embed"></div></div>
+          <a href="https://open.spotify.com/track/1dgXgUbDPavCqQoJ9sS6XP" target="_blank" rel="noopener">
+            Vintage on Spotify <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav aria-label="Album navigation">
+        <button><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Previous album</button>
+        <button>Next album <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+      </nav>
+    </section>
+    <section id="top-ten" aria-labelledby="chart-title">
+      <h2 class="title" id="chart-title" tabindex="-1">NIKI’s Top 10</h2>
+      <div class="ranking">
+        <h3>All time <span>Spotify plays</span></h3>
+        <ol class="songs" id="chart-songs"></ol>
+        <p>Checked <time datetime="2026-12-26">26 Dec 2026</time></p>
+      </div>
+      <div id="chart-player"></div>
+    </section>
+  </main>
+  <footer>
+    <p class="hint">
+      <svg viewBox="0 0 24 24"><path d="m4 3 16 9-7 1-4 7Z"/></svg>
+      <span class="mouse">Move cursor over art</span><span class="touch">Drag on art</span>
+    </p>
+    <small>Unofficial fan project. Music and artwork belong to their owners.</small>
+    <label>Density<input type="range" id="density" min="0" max="10" value="6" aria-label="Character density"></label>
+  </footer>
+</body>
+</html>
+
+
